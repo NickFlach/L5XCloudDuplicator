@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Cloud, Microchip, Settings, HelpCircle } from "lucide-react";
 import FileUpload from "@/components/file-upload";
 import DeviceTable from "@/components/device-table";
 import AIChat from "@/components/ai-chat";
 import ProcessingSection from "@/components/processing-section";
 import StatisticsCard from "@/components/statistics-card";
+import HelpDialog from "@/components/help-dialog";
+import SettingsDialog from "@/components/settings-dialog";
 
 export default function Home() {
   const [projectId] = useState("default");
@@ -34,12 +37,16 @@ export default function Home() {
                 <span>Connected</span>
               </div>
               <div className="flex items-center space-x-2">
-                <button className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100">
-                  <HelpCircle className="w-4 h-4" />
-                </button>
-                <button className="p-2 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100">
-                  <Settings className="w-4 h-4" />
-                </button>
+                <HelpDialog>
+                  <Button variant="ghost" size="sm" className="p-2 text-slate-400 hover:text-slate-600">
+                    <HelpCircle className="w-4 h-4" />
+                  </Button>
+                </HelpDialog>
+                <SettingsDialog>
+                  <Button variant="ghost" size="sm" className="p-2 text-slate-400 hover:text-slate-600">
+                    <Settings className="w-4 h-4" />
+                  </Button>
+                </SettingsDialog>
               </div>
             </div>
           </div>

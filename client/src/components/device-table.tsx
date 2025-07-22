@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Ligature, Plus, FileText, Edit, Trash2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import CSVImportDialog from "@/components/csv-import-dialog";
 
 const deviceSchema = z.object({
   name: z.string().min(1, "Device name is required"),
@@ -209,10 +210,12 @@ export default function DeviceTable({ projectId }: DeviceTableProps) {
             <p className="text-sm text-slate-600 mt-1">Define devices, tagnames, and I/O mapping</p>
           </div>
           <div className="flex space-x-2">
-            <Button variant="outline" className="text-slate-600">
-              <FileText className="w-4 h-4 mr-2" />
-              Import CSV
-            </Button>
+            <CSVImportDialog projectId={projectId}>
+              <Button variant="outline" className="text-slate-600">
+                <FileText className="w-4 h-4 mr-2" />
+                Import CSV
+              </Button>
+            </CSVImportDialog>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
                 <Button onClick={openCreateDialog} className="bg-primary hover:bg-primary/90">
@@ -225,6 +228,9 @@ export default function DeviceTable({ projectId }: DeviceTableProps) {
                   <DialogTitle>
                     {editingDevice ? "Edit Device" : "Add New Device"}
                   </DialogTitle>
+                  <DialogDescription>
+                    {editingDevice ? "Update the device configuration below." : "Configure a new device with tag name and I/O mapping."}
+                  </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
