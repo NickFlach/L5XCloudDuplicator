@@ -9,7 +9,7 @@ export const l5xFiles = pgTable("l5x_files", {
   fileSize: integer("file_size").notNull(),
   uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
   isValid: boolean("is_valid").notNull().default(false),
-  validationErrors: jsonb("validation_errors").$type<string[]>(),
+  validationErrors: text("validation_errors").array(),
   xmlContent: text("xml_content").notNull(),
 });
 

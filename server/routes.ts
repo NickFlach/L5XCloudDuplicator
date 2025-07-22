@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Request } from "express";
 import { createServer, type Server } from "http";
 import multer from "multer";
 import { z } from "zod";
@@ -10,12 +10,24 @@ import {
   insertDeviceSchema, 
   insertChatMessageSchema,
   insertProcessingJobSchema 
-} from "@shared/schema";
+} from "../shared/schema";
+
+// Extend Request interface for multer
+interface MulterRequest extends Request {
+  file?: {
+    fieldname: string;
+    originalname: string;
+    encoding: string;
+    mimetype: string;
+    size: number;
+    buffer: Buffer;
+  };
+}
 
 const upload = multer({ 
   storage: multer.memoryStorage(),
   limits: { fileSize: 50 * 1024 * 1024 }, // 50MB limit
-  fileFilter: (req, file, cb) => {
+  fileFilter: (req: any, file: any, cb: any) => {
     if (file.originalname.toLowerCase().endsWith('.l5x')) {
       cb(null, true);
     } else {
@@ -27,7 +39,7 @@ const upload = multer({
 export async function registerRoutes(app: Express): Promise<Server> {
   
   // Upload L5X file
-  app.post("/api/l5x/upload", upload.single('file'), async (req, res) => {
+  app.post("/api/l5x/upload", upload.single('file'), async (req: MulterRequest, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "No file uploaded" });
@@ -43,7 +55,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         originalName: req.file.originalname,
         fileSize: req.file.size,
         isValid: validation.isValid,
-        validationErrors: validation.errors.length > 0 ? validation.errors : null,
+        validationErrors: validation.errors.length > 0 ? validation.errors : undefined,
         xmlContent
       });
 
@@ -51,9 +63,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         file: l5xFile,
         validation
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error('L5X upload error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: error?.message || "Upload failed" });
     }
   });
 
@@ -74,9 +86,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         structure,
         aiAnalysis
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error('L5X analysis error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: error?.message || "Analysis failed" });
     }
   });
 
@@ -86,9 +98,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const projectId = req.query.projectId as string || "default";
       const devices = await storage.getDevicesByProject(projectId);
       res.json(devices);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Get devices error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: error?.message || "Failed to get devices" });
     }
   });
 
@@ -102,7 +114,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid device data", errors: error.errors });
       }
       console.error('Create device error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: (error as any)?.message || "Failed to create device" });
     }
   });
 
@@ -122,7 +134,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid device data", errors: error.errors });
       }
       console.error('Update device error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: (error as any)?.message || "Failed to update device" });
     }
   });
 
@@ -136,9 +148,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       res.json({ success: true });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Delete device error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: error?.message || "Failed to delete device" });
     }
   });
 
@@ -159,7 +171,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid import data", errors: error.errors });
       }
       console.error('Import devices error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: (error as any)?.message || "Failed to import devices" });
     }
   });
 
@@ -169,9 +181,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sessionId = req.params.sessionId;
       const messages = await storage.getChatHistory(sessionId);
       res.json(messages);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Get chat history error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: error?.message || "Failed to get chat history" });
     }
   });
 
@@ -215,7 +227,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid message data", errors: error.errors });
       }
       console.error('Chat error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: (error as any)?.message || "Chat failed" });
     }
   });
 
@@ -251,7 +263,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid processing data", errors: error.errors });
       }
       console.error('Process start error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: (error as any)?.message || "Processing failed" });
     }
   });
 
@@ -265,9 +277,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       res.json(job);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Get process status error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: error?.message || "Failed to get process status" });
     }
   });
 
@@ -288,7 +300,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid suggestion request", errors: error.errors });
       }
       console.error('Tag suggestion error:', error);
-      res.status(500).json({ message: error.message });
+      res.status(500).json({ message: (error as any)?.message || "Tag suggestion failed" });
     }
   });
 
@@ -335,8 +347,8 @@ async function processL5XDuplication(
     await storage.updateProcessingJobStatus(jobId, "processing", 100);
     await storage.completeProcessingJob(jobId, fileUrl);
     
-  } catch (error) {
+  } catch (error: any) {
     console.error('Processing error:', error);
-    await storage.updateProcessingJobStatus(jobId, "failed", undefined, error.message);
+    await storage.updateProcessingJobStatus(jobId, "failed", undefined, error?.message || "Processing failed");
   }
 }

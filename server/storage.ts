@@ -38,143 +38,127 @@ export interface IStorage {
   completeProcessingJob(id: number, resultFileUrl: string): Promise<void>;
 }
 
-export class MemStorage implements IStorage {
-  private l5xFiles: Map<number, L5XFile>;
-  private devices: Map<number, Device>;
-  private chatMessages: Map<number, ChatMessage>;
-  private processingJobs: Map<number, ProcessingJob>;
-  private currentId: number;
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
-  constructor() {
-    this.l5xFiles = new Map();
-    this.devices = new Map();
-    this.chatMessages = new Map();
-    this.processingJobs = new Map();
-    this.currentId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async createL5XFile(insertFile: InsertL5XFile): Promise<L5XFile> {
-    const id = this.currentId++;
-    const file: L5XFile = {
-      ...insertFile,
-      id,
-      uploadedAt: new Date(),
-    };
-    this.l5xFiles.set(id, file);
+    const [file] = await db.insert(l5xFiles).values(insertFile).returning();
     return file;
   }
 
   async getL5XFile(id: number): Promise<L5XFile | undefined> {
-    return this.l5xFiles.get(id);
+    const [file] = await db.select().from(l5xFiles).where(eq(l5xFiles.id, id));
+    return file || undefined;
   }
 
   async getL5XFilesByProject(projectId: string): Promise<L5XFile[]> {
-    return Array.from(this.l5xFiles.values());
+    // For now, return all files since we don't have a direct projectId in l5xFiles
+    // In a real implementation, you might filter by devices that belong to the project
+    return await db.select().from(l5xFiles);
   }
 
   async updateL5XFileValidation(id: number, isValid: boolean, errors?: string[]): Promise<void> {
-    const file = this.l5xFiles.get(id);
-    if (file) {
-      file.isValid = isValid;
-      file.validationErrors = errors;
-      this.l5xFiles.set(id, file);
-    }
+    await db
+      .update(l5xFiles)
+      .set({ 
+        isValid, 
+        validationErrors: errors || null
+      })
+      .where(eq(l5xFiles.id, id));
   }
 
   async createDevice(insertDevice: InsertDevice): Promise<Device> {
-    const id = this.currentId++;
-    const device: Device = {
-      ...insertDevice,
-      id,
-      createdAt: new Date(),
-    };
-    this.devices.set(id, device);
+    const [device] = await db.insert(devices).values(insertDevice).returning();
     return device;
   }
 
   async getDevicesByProject(projectId: string): Promise<Device[]> {
-    return Array.from(this.devices.values()).filter(
-      device => device.projectId === projectId
-    );
+    return await db
+      .select()
+      .from(devices)
+      .where(eq(devices.projectId, projectId));
   }
 
   async updateDevice(id: number, updates: Partial<InsertDevice>): Promise<Device | undefined> {
-    const device = this.devices.get(id);
-    if (device) {
-      const updatedDevice = { ...device, ...updates };
-      this.devices.set(id, updatedDevice);
-      return updatedDevice;
-    }
-    return undefined;
+    const [device] = await db
+      .update(devices)
+      .set(updates)
+      .where(eq(devices.id, id))
+      .returning();
+    return device || undefined;
   }
 
   async deleteDevice(id: number): Promise<boolean> {
-    return this.devices.delete(id);
+    const result = await db.delete(devices).where(eq(devices.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
   }
 
   async bulkCreateDevices(insertDevices: InsertDevice[]): Promise<Device[]> {
-    const devices: Device[] = [];
-    for (const insertDevice of insertDevices) {
-      const device = await this.createDevice(insertDevice);
-      devices.push(device);
-    }
-    return devices;
+    if (insertDevices.length === 0) return [];
+    
+    const createdDevices = await db
+      .insert(devices)
+      .values(insertDevices)
+      .returning();
+    return createdDevices;
   }
 
   async createChatMessage(insertMessage: InsertChatMessage): Promise<ChatMessage> {
-    const id = this.currentId++;
-    const message: ChatMessage = {
-      ...insertMessage,
-      id,
-      timestamp: new Date(),
-    };
-    this.chatMessages.set(id, message);
+    const [message] = await db
+      .insert(chatMessages)
+      .values(insertMessage)
+      .returning();
     return message;
   }
 
   async getChatHistory(sessionId: string, limit: number = 50): Promise<ChatMessage[]> {
-    return Array.from(this.chatMessages.values())
-      .filter(message => message.sessionId === sessionId)
-      .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime())
-      .slice(-limit);
+    return await db
+      .select()
+      .from(chatMessages)
+      .where(eq(chatMessages.sessionId, sessionId))
+      .orderBy(desc(chatMessages.timestamp))
+      .limit(limit);
   }
 
   async createProcessingJob(insertJob: InsertProcessingJob): Promise<ProcessingJob> {
-    const id = this.currentId++;
-    const job: ProcessingJob = {
-      ...insertJob,
-      id,
-      createdAt: new Date(),
-      completedAt: null,
-    };
-    this.processingJobs.set(id, job);
+    const [job] = await db
+      .insert(processingJobs)
+      .values(insertJob)
+      .returning();
     return job;
   }
 
   async getProcessingJob(id: number): Promise<ProcessingJob | undefined> {
-    return this.processingJobs.get(id);
+    const [job] = await db
+      .select()
+      .from(processingJobs)
+      .where(eq(processingJobs.id, id));
+    return job || undefined;
   }
 
   async updateProcessingJobStatus(id: number, status: string, progress?: number, errorMessage?: string): Promise<void> {
-    const job = this.processingJobs.get(id);
-    if (job) {
-      job.status = status;
-      if (progress !== undefined) job.progress = progress;
-      if (errorMessage) job.errorMessage = errorMessage;
-      this.processingJobs.set(id, job);
-    }
+    const updates: any = { status };
+    if (progress !== undefined) updates.progress = progress;
+    if (errorMessage !== undefined) updates.errorMessage = errorMessage;
+    
+    await db
+      .update(processingJobs)
+      .set(updates)
+      .where(eq(processingJobs.id, id));
   }
 
   async completeProcessingJob(id: number, resultFileUrl: string): Promise<void> {
-    const job = this.processingJobs.get(id);
-    if (job) {
-      job.status = "completed";
-      job.progress = 100;
-      job.resultFileUrl = resultFileUrl;
-      job.completedAt = new Date();
-      this.processingJobs.set(id, job);
-    }
+    await db
+      .update(processingJobs)
+      .set({
+        status: "completed",
+        progress: 100,
+        resultFileUrl,
+        completedAt: new Date(),
+      })
+      .where(eq(processingJobs.id, id));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
