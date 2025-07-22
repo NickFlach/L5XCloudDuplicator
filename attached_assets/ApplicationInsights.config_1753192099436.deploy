@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- LEAST-PRIVILEGE TELEMETRY CONFIG -->
+<!-- NOTE: THIS CONFIG IS DESIGNED TO MASK PERSONALLY-IDENTIFIABLE INFORMATION TO THE FULLEST EXTENT POSSIBLE -->
+<ApplicationInsights xmlns="http://schemas.microsoft.com/ApplicationInsights/2013/Settings">
+	<InstrumentationKey>2afa6fc3-ee9e-4457-8e4a-14054ac10997</InstrumentationKey>
+	<TelemetryModules>
+    <!-- BEGIN DEPENDENCY -->
+    <Add Type="Microsoft.ApplicationInsights.WindowsServer.AzureInstanceMetadataTelemetryModule, Microsoft.AI.WindowsServer"/>
+    <!-- END DEPENDENCY -->
+    <Add Type="Microsoft.ApplicationInsights.WindowsServer.UnhandledExceptionTelemetryModule, Microsoft.AI.WindowsServer"/>
+		<Add Type="Microsoft.ApplicationInsights.WindowsServer.UnobservedExceptionTelemetryModule, Microsoft.AI.WindowsServer"/>
+	</TelemetryModules>
+	<ApplicationIdProvider Type="Microsoft.ApplicationInsights.Extensibility.Implementation.ApplicationId.ApplicationInsightsApplicationIdProvider, Microsoft.ApplicationInsights"/>
+</ApplicationInsights>

@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<asmv1:assembly xsi:schemaLocation="urn:schemas-microsoft-com:asm.v1 assembly.adaptive.xsd" manifestVersion="1.0" xmlns:asmv1="urn:schemas-microsoft-com:asm.v1" xmlns="urn:schemas-microsoft-com:asm.v2" xmlns:asmv2="urn:schemas-microsoft-com:asm.v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:co.v1="urn:schemas-microsoft-com:clickonce.v1" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:co.v2="urn:schemas-microsoft-com:clickonce.v2">
+  <asmv1:assemblyIdentity name="L5X Code Dupe.exe" version="2.0.1.4" publicKeyToken="44c969aa9ed6c693" language="neutral" processorArchitecture="msil" type="win32" />
+  <description asmv2:iconFile="favicon.ico" asmv2:publisher="ESCO Automation" co.v1:suiteName="ESCO ToolBox" asmv2:product="L5X Code Dupe" xmlns="urn:schemas-microsoft-com:asm.v1" />
+  <application />
+  <entryPoint>
+    <assemblyIdentity name="L5X Code Dupe" version="1.0.0.13" language="neutral" processorArchitecture="msil" />
+    <commandLine file="L5X Code Dupe.exe" parameters="" />
+  </entryPoint>
+  <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
+  <trustInfo>
+    <security>
+      <applicationRequestMinimum>
+        <PermissionSet version="1" class="System.Security.NamedPermissionSet" Name="LocalIntranet" Description="Default rights given to applications on the local intranet" Unrestricted="true" ID="Custom" SameSite="site" />
+        <defaultAssemblyRequest permissionSetReference="Custom" />
+      </applicationRequestMinimum>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!-- UAC Manifest Options
+             If you want to change the Windows User Account Control level replace the 
+             requestedExecutionLevel node with one of the following.
+
+        <requestedExecutionLevel  level="asInvoker" uiAccess="false" />
+        <requestedExecutionLevel  level="requireAdministrator" uiAccess="false" />
+        <requestedExecutionLevel  level="highestAvailable" uiAccess="false" />
+
+            Specifying requestedExecutionLevel element will disable file and registry virtualization. 
+            Remove this element if your application requires this virtualization for backwards
+            compatibility.
+        -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <dependency>
+    <dependentOS>
+      <osVersionInfo>
+        <os majorVersion="5" minorVersion="1" buildNumber="2600" servicePackMajor="0" />
+      </osVersionInfo>
+    </dependentOS>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="preRequisite" allowDelayedBinding="true">
+      <assemblyIdentity name="Microsoft.Windows.CommonLanguageRuntime" version="4.0.30319.0" />
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DocumentFormat.OpenXml.dll" size="5233512">
+      <assemblyIdentity name="DocumentFormat.OpenXml" version="2.0.5022.0" publicKeyToken="31BF3856AD364E35" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>uxjFQNbB7IDX066aU48yBebj5pXGeI5AbXk8U9UO1BU=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="L5X Code Dupe.exe" size="186112">
+      <assemblyIdentity name="L5X Code Dupe" version="1.0.0.13" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>S8zeUGMmMiD9BVopVWgcAdJg3+cGNne1IQnR9NHb4Y0=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Microsoft.AI.WindowsServer.dll" size="116992">
+      <assemblyIdentity name="Microsoft.AI.WindowsServer" version="2.10.0.0" publicKeyToken="31BF3856AD364E35" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>s9muEUi+GI99/WzFhdlptLJJAV/OO1Zb1Cgpl6YQd4A=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <dependency>
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Microsoft.ApplicationInsights.dll" size="362032">
+      <assemblyIdentity name="Microsoft.ApplicationInsights" version="2.10.0.0" publicKeyToken="31BF3856AD364E35" language="neutral" processorArchitecture="msil" />
+      <hash>
+        <dsig:Transforms>
+          <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+        </dsig:Transforms>
+        <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+        <dsig:DigestValue>vvHWzT/kNFesgBRDu75zY7pQXyo3cje7o+hR1OsEPZU=</dsig:DigestValue>
+      </hash>
+    </dependentAssembly>
+  </dependency>
+  <file name="ApplicationInsights.config" size="1056">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>ikZt7zyJB1Tc3hR2nxv+8jzb2GTbzLt7y5r2+gAlP7U=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="favicon.ico" size="15086">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>ofDnnOl7zJasQFPll5YlAVGwdG+NfOoT6WRUk54kNvE=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Help.pdf" size="1126500">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>Cq6joUrYj2+CZi9Arl54rOCXujngdEKk9glh5k39k2E=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="L5X Code Dupe.exe.config" size="2383">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
+      <dsig:DigestValue>wTgpQqWHr0MntH+H9ojaigr/lay/TwclZJgZJfUnlWg=</dsig:DigestValue>
+    </hash>
+  </file>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- A list of the Windows versions that this application has been tested on and is
+           is designed to work with. Uncomment the appropriate elements and Windows will 
+           automatically selected the most compatible environment. -->
+      <!-- Windows Vista -->
+      <!--<supportedOS Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}" />-->
+      <!-- Windows 7 -->
+      <!--<supportedOS Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}" />-->
+      <!-- Windows 8 -->
+      <!--<supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}" />-->
+      <!-- Windows 8.1 -->
+      <!--<supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}" />-->
+      <!-- Windows 10 -->
+      <!--<supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />-->
+    </application>
+  </compatibility>
+<publisherIdentity name="CN=The ESCO Group, O=The ESCO Group, L=Marion, S=Iowa, C=US" issuerKeyHash="40c2bd278ecc348330a233d7fb6cb3f0b42c80ce" /><Signature Id="StrongNameSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>oNQrETEfx9s8SQBpbR//fgIkbdFin5Om4LnwHg3HOJM=</DigestValue></Reference></SignedInfo><SignatureValue>rW2mHHX5nppC9kKsuYNebViIhb0Yiyac/UQ2qmPfdfS776P/RYMrh39Ed+WzwsmcPntz6JwXNv53Rlx0ywC6rSgnVu8ViVWZBkPcWk+WpYUOHBm7tZdThhyu37iF7U2CH9rJB8noxS1KHSDprPQk+JyTNLPoZ1zMzLlqTP0CWNUEkSQfiNHKeSG8LwwPkNcQHeFFHqdCzETt54ZIxDj5HMBKCsJMXJfig1+8C6j17hRwcvovXKUNZQ2A6EOqP34NkCpwp7BGE89Ly5NGuLavCarv/Zp6hDHLNESpxC3N0NvWI7hrb+aZUxO1B5yGhKhPafU94O7ZgS+2dGjw4Y2kNg==</SignatureValue><KeyInfo Id="StrongNameKeyInfo"><KeyValue><RSAKeyValue><Modulus>3ufn64z0eI0rvd5BMf0A0UDNKX/pPRX4ptXpXi00Heq4E9ZSZ6MIY53dxMCfcKCzuHMB/pxdAgrAn5q78BqEjAj7OHvSkW6qmN+qaXP2ykyemIOGBd8wGjESuahFHW12nnFcK1iYDEYMXUSArd+b09O3L7rg34QaUo2fYP3sO646zmuhRBFxvP3FECqOa5Fv9SEr258KMuLfszpOtvqE/ZTioRKAmaRG11eqb6OI1X4IUXBQS5oN4gzrnEcVg5EazuiflI/v5qz6pQl4lEJRiQxiANwih5AcIHnKvwVicmbcuEsDLHthFfG326PSkIeoDqJY3FST64mOzV14kyEenQ==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><msrel:RelData xmlns:msrel="http://schemas.microsoft.com/windows/rel/2005/reldata"><r:license xmlns:r="urn:mpeg:mpeg21:2003:01-REL-R-NS" xmlns:as="http://schemas.microsoft.com/windows/pki/2005/Authenticode"><r:grant><as:ManifestInformation Hash="9338c70d1ef0b9e0a6939f62d16d24027eff1f6d6900493cdbc71f31112bd4a0" Description="" Url=""><as:assemblyIdentity name="L5X Code Dupe.exe" version="2.0.1.4" publicKeyToken="44c969aa9ed6c693" language="neutral" processorArchitecture="msil" type="win32" /></as:ManifestInformation><as:SignedBy /><as:AuthenticodePublisher><as:X509SubjectName>CN=The ESCO Group, O=The ESCO Group, L=Marion, S=Iowa, C=US</as:X509SubjectName></as:AuthenticodePublisher></r:grant><r:issuer><Signature Id="AuthenticodeSignature" xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha256" /><Reference URI=""><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature" /><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" /></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" /><DigestValue>0CCN6SXpKr1LcSwMa8l7LZWeMGPA++L1HhG3BBNEkB8=</DigestValue></Reference></SignedInfo><SignatureValue>kdMqtGLczUaXFQQvfoBOUPbYTBe7iuTzEQlkfNaxzxuYk9ltruKxUeQckXLLRWOvoQ9uydHJc7jlcnHeoW5oSlAHgKIftHmRE+Bb08KGFbp9IM3x8MSwCP+fl4fJAlQ8oS0+Tlnyzd+GDEk6kRIWZ4KBtCGbEf25e13OfscGZGub2G0HUQ24tMHoTI/bikrTD2Gao6p9C++WdnTPPbVY2pKi3VoRFrzK3HGwAR2ZkukvwIRwkAJV54aSvEX1eEP0E9piT5kwSJplCfUOatSGPCDPssdqmWUoolrp/UiLGUPtWVPHfD5OLxiL+Zq4ijv3hJ6EyOw6ADa4M43BblmyJQ==</SignatureValue><KeyInfo><KeyValue><RSAKeyValue><Modulus>3ufn64z0eI0rvd5BMf0A0UDNKX/pPRX4ptXpXi00Heq4E9ZSZ6MIY53dxMCfcKCzuHMB/pxdAgrAn5q78BqEjAj7OHvSkW6qmN+qaXP2ykyemIOGBd8wGjESuahFHW12nnFcK1iYDEYMXUSArd+b09O3L7rg34QaUo2fYP3sO646zmuhRBFxvP3FECqOa5Fv9SEr258KMuLfszpOtvqE/ZTioRKAmaRG11eqb6OI1X4IUXBQS5oN4gzrnEcVg5EazuiflI/v5qz6pQl4lEJRiQxiANwih5AcIHnKvwVicmbcuEsDLHthFfG326PSkIeoDqJY3FST64mOzV14kyEenQ==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue></KeyValue><X509Data><X509Certificate>MIIFHjCCBAagAwIBAgIJAODzSXrNMiNkMA0GCSqGSIb3DQEBCwUAMIG0MQswCQYDVQQGEwJVUzEQMA4GA1UECBMHQXJpem9uYTETMBEGA1UEBxMKU2NvdHRzZGFsZTEaMBgGA1UEChMRR29EYWRkeS5jb20sIEluYy4xLTArBgNVBAsTJGh0dHA6Ly9jZXJ0cy5nb2RhZGR5LmNvbS9yZXBvc2l0b3J5LzEzMDEGA1UEAxMqR28gRGFkZHkgU2VjdXJlIENlcnRpZmljYXRlIEF1dGhvcml0eSAtIEcyMB4XDTIwMDQwOTE4MDgwMFoXDTIxMDIxODE5MTEwMlowXzELMAkGA1UEBhMCVVMxDTALBgNVBAgTBElvd2ExDzANBgNVBAcTBk1hcmlvbjEXMBUGA1UEChMOVGhlIEVTQ08gR3JvdXAxFzAVBgNVBAMTDlRoZSBFU0NPIEdyb3VwMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3ufn64z0eI0rvd5BMf0A0UDNKX/pPRX4ptXpXi00Heq4E9ZSZ6MIY53dxMCfcKCzuHMB/pxdAgrAn5q78BqEjAj7OHvSkW6qmN+qaXP2ykyemIOGBd8wGjESuahFHW12nnFcK1iYDEYMXUSArd+b09O3L7rg34QaUo2fYP3sO646zmuhRBFxvP3FECqOa5Fv9SEr258KMuLfszpOtvqE/ZTioRKAmaRG11eqb6OI1X4IUXBQS5oN4gzrnEcVg5EazuiflI/v5qz6pQl4lEJRiQxiANwih5AcIHnKvwVicmbcuEsDLHthFfG326PSkIeoDqJY3FST64mOzV14kyEenQIDAQABo4IBhTCCAYEwDAYDVR0TAQH/BAIwADATBgNVHSUEDDAKBggrBgEFBQcDAzAOBgNVHQ8BAf8EBAMCB4AwNQYDVR0fBC4wLDAqoCigJoYkaHR0cDovL2NybC5nb2RhZGR5LmNvbS9nZGlnMnM1LTUuY3JsMF0GA1UdIARWMFQwSAYLYIZIAYb9bQEHFwIwOTA3BggrBgEFBQcCARYraHR0cDovL2NlcnRpZmljYXRlcy5nb2RhZGR5LmNvbS9yZXBvc2l0b3J5LzAIBgZngQwBBAEwdgYIKwYBBQUHAQEEajBoMCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5nb2RhZGR5LmNvbS8wQAYIKwYBBQUHMAKGNGh0dHA6Ly9jZXJ0aWZpY2F0ZXMuZ29kYWRkeS5jb20vcmVwb3NpdG9yeS9nZGlnMi5jcnQwHwYDVR0jBBgwFoAUQMK9J47MNIMwojPX+2yz8LQsgM4wHQYDVR0OBBYEFNHbQB1a48kqmmkaxM3DBKAr/2RsMA0GCSqGSIb3DQEBCwUAA4IBAQClFR/STxGM4MXXdnL6CV5n2vOLMmpyjhWgCSM6TEhVHINVH3vn+y5Qg2vzOgAPlj716MnTgxwA+A03BuT1X9qKywTtsy8b1qRW2esd1GHWvaiCX0JhHWJS8RPONo/Bp9kZEifSAd+Z38qCOlVegE6fTv1Nt0dnUlsOGGGTiVY+2vUE7LkcW6JqLbQBlX0Su1z32AVF1FVqVoBoJi76zr56wHSgj8d/FGOOOSvcYP7e4IENzL7UvhphSc7Ersh1s5YdIetRyq/aP/Zz0CEorceTf6Q6tTxHhCWqGwbSJwoQNTf14Mv22w7X+ByjvD5SdNr9qOtWdEacO4lMEXnfmDwG</X509Certificate><X509Certificate>MIIE0DCCA7igAwIBAgIBBzANBgkqhkiG9w0BAQsFADCBgzELMAkGA1UEBhMCVVMxEDAOBgNVBAgTB0FyaXpvbmExEzARBgNVBAcTClNjb3R0c2RhbGUxGjAYBgNVBAoTEUdvRGFkZHkuY29tLCBJbmMuMTEwLwYDVQQDEyhHbyBEYWRkeSBSb290IENlcnRpZmljYXRlIEF1dGhvcml0eSAtIEcyMB4XDTExMDUwMzA3MDAwMFoXDTMxMDUwMzA3MDAwMFowgbQxCzAJBgNVBAYTAlVTMRAwDgYDVQQIEwdBcml6b25hMRMwEQYDVQQHEwpTY290dHNkYWxlMRowGAYDVQQKExFHb0RhZGR5LmNvbSwgSW5jLjEtMCsGA1UECxMkaHR0cDovL2NlcnRzLmdvZGFkZHkuY29tL3JlcG9zaXRvcnkvMTMwMQYDVQQDEypHbyBEYWRkeSBTZWN1cmUgQ2VydGlmaWNhdGUgQXV0aG9yaXR5IC0gRzIwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC54MsQ1K92vdSTYuswZLiBCGzDBNliF44v/z5lz4/OYuY8UhzaFkVLVat4a2ODYpDOD2lsmcgaFItMzEUz6ojcnqOvK/6AYZ15V8TPLvQ/MDxdR/yaFrzDN5ZBUY4RS1T4KL7QjL7wMDge87Am+GZHY23ecSZHjzhHU9FGHbTj3ADqRay9vHHZqm8A29vNMDp5T19MR/gd71vCxJ1gO7GyQ5HYpDNO6rPWJ0+tJYqlxvTV0KaudAVkV4i1RFXULSo6Pvi4vekyCgKUZMQWOlDxSq7neTOvDCAHf+jfBDnCaQJsY1L6d8EbyHSHyLmTGFBUNUtpTrw700kuH9zB0lL7AgMBAAGjggEaMIIBFjAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUQMK9J47MNIMwojPX+2yz8LQsgM4wHwYDVR0jBBgwFoAUOpqFBxBnKLbv9r0FQW4gwZTaD94wNAYIKwYBBQUHAQEEKDAmMCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5nb2RhZGR5LmNvbS8wNQYDVR0fBC4wLDAqoCigJoYkaHR0cDovL2NybC5nb2RhZGR5LmNvbS9nZHJvb3QtZzIuY3JsMEYGA1UdIAQ/MD0wOwYEVR0gADAzMDEGCCsGAQUFBwIBFiVodHRwczovL2NlcnRzLmdvZGFkZHkuY29tL3JlcG9zaXRvcnkvMA0GCSqGSIb3DQEBCwUAA4IBAQAIfmyTEMg4uJapkEv/oV9PBO9sPpyIBslQj6Zz91cxG7685C/b+LrTW+C05+Z5Yg4MotdqY3MxtfWoSKQ7CC2iXZDXtHwlTxFWMMS2RJ17LJ3lXubvDGGqv+QqG+6EnriDfcFDzkSnE3ANkR/0yBOtg2DZ2HKocyQetawiDsoXiWJYRBuriSUBAA/NxBti21G00w9RKpv0vHP8ds42pM3Z2Czqrpv1KrKQ0U11GIo/ikGQI31bS/6kA1ibRrLDYGCD+H1QQc7CoZDDu+8CL9IVVO5EFdkKrqeKM+2xLXY2JtwE65/3YR8V3Idv7kaWKK2hJn0KCacuBKONvPi8BDAB</X509Certificate></X509Data></KeyInfo></Signature></r:issuer></r:license></msrel:RelData></KeyInfo></Signature></asmv1:assembly>
